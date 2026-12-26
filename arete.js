@@ -9,7 +9,8 @@ window.Arete = (() => {
     ["routines", "Routine", '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'],
     ["diary", "Diario", '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],
     ["progress", "Progressi", '<path d="M3 20h18M6 20v-7M11 20V6M16 20v-10"/>'],
-    ["library", "Esercizi", '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>']
+    ["library", "Esercizi", '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>'],
+    ["history", "Storia", '<path d="M4 4h16M6 7h12M8 7v11M12 7v11M16 7v11M5 20h14"/>']
   ];
   const screens = {}, acts = {};
   let section = "home", isOpen = false, ticker = null, themeBackup = null, quoteIdx = 0, credits = null, restNotified = null;
