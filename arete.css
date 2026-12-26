@@ -205,4 +205,16 @@ input[type="date"].ar-in { color-scheme: dark; min-height: 46px; }
 /* Impostazioni: casella "recupero a schermo spento" */
 .ar-lbl.ar-chk { display: flex; gap: 10px; align-items: flex-start; line-height: 1.4; }
 .ar-lbl.ar-chk input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--gold, #c9a227); }
-.ar-lbl.ar-chk small { display: block; opacity: .8; margin-top: 2px; }
+.ar-lbl.ar-chk small { display: block; opacity: .8; margin-top: 2px; }.ar-gloria { display: grid; gap: 14px; margin-top: 12px; }
+.gl-rank b { display: block; font: 600 24px var(--serif); color: var(--gold); }
+.ar-gloria small, .gl-lab small { display: block; color: var(--muted); font-size: 13px; }
+.gl-bull { display: flex; align-items: center; gap: 14px; }
+.gl-bull span { width: 76px; text-align: center; line-height: 1; }
+.gl-bull div { flex: 1; }
+.gl-bar { display: block; height: 6px; margin-top: 8px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.gl-bar i { display: block; height: 100%; background: var(--gold); }
+.gl-lab { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); opacity: .6; }
+.gl-lab.got { opacity: 1; }
+.gl-lab > span { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 1.5px solid var(--gold); border-radius: 50%; color: var(--gold); }
+.cal-d.laur { position: relative; }
+.cal-d.laur::after { content: "🌿"; position: absolute; top: 0; right: 0; font-size: 10px; }

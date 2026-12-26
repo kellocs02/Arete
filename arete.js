@@ -125,6 +125,7 @@ window.Arete = (() => {
     if (act) h += `<button class="ar-resume" data-act="goto" data-sec="workout"><span><b>Allenamento in corso</b><small>${esc(act.name)} · ${plural(act.doneSets, "serie completata", "serie completate")}</small></span><span class="ar-resume-t" data-elapsed>${fmt.clock(DB.workouts.elapsed(act))}</span></button>`;
     else h += `<button class="ar-btn big" data-act="start-empty">Inizia allenamento</button>`;
     h += goalCard();
+    if (Arete.gloria) h += Arete.gloria();
     h += `<h2 class="ar-h2">Oggi in programma</h2>`;
     if (todays.length) h += todays.map((r) => `<div class="ar-card row"><div><b>${esc(r.name)}</b><small>${plural(r.items.length, "esercizio", "esercizi")}${r.description ? " · " + esc(r.description) : ""}</small></div>${act ? "" : `<button class="ar-btn sm" data-act="start-routine" data-id="${r.id}">Inizia</button>`}</div>`).join("");
     else h += `<p class="ar-note">${rts.length ? "Nessuna routine assegnata a " + WDL[wd] + ". Puoi collegare le routine ai giorni della settimana dalla loro scheda." : "Non hai ancora creato routine."} <button class="ar-link" data-act="goto" data-sec="routines">${rts.length ? "Vai alle routine" : "Crea la prima routine"}</button></p>`;

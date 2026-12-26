@@ -10,12 +10,13 @@
   function calendar() {
     const days = DB.byDay(), first = new Date(st.y, st.m, 1), lead = (first.getDay() + 6) % 7, n = new Date(st.y, st.m + 1, 0).getDate(), todayKey = DB.dateKey(Date.now());
     let cells = "";
+    const laurel = A.laurelWeek();
     for (let i = 0; i < lead; i++) cells += `<span class="cal-e"></span>`;
     let inMonth = 0;
     for (let d = 1; d <= n; d++) {
       const key = `${st.y}-${String(st.m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, ws = days[key] || [];
       inMonth += ws.length;
-      cells += `<button class="cal-d${ws.length ? " has" : ""}${key === todayKey ? " today" : ""}${key === st.day ? " sel" : ""}" data-act="cal-day" data-key="${key}" aria-label="${d} ${MO[st.m]}${ws.length ? ", " + A.plural(ws.length, "allenamento", "allenamenti") : ""}"><span>${d}</span>${ws.length ? `<i>${ws.length > 1 ? ws.length : ""}</i>` : ""}</button>`;
+      cells += `<button class="cal-d${ws.length ? " has" : ""}${ws.length && laurel(new Date(st.y, st.m, d, 12).getTime()) ? " laur" : ""}${key === todayKey ? " today" : ""}${key === st.day ? " sel" : ""}" data-act="cal-day" data-key="${key}" aria-label="${d} ${MO[st.m]}${ws.length ? ", " + A.plural(ws.length, "allenamento", "allenamenti") : ""}"><span>${d}</span>${ws.length ? `<i>${ws.length > 1 ? ws.length : ""}</i>` : ""}</button>`;
     }
     const sel = days[st.day] || [];
     let h = `<div class="cal-head"><button class="ar-dots" data-act="cal-prev" aria-label="Mese precedente">‹</button><b>${MO[st.m]} ${st.y}</b><button class="ar-dots" data-act="cal-next" aria-label="Mese successivo">›</button></div>

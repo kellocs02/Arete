@@ -1,6 +1,6 @@
-const CACHE = "arete-v3";
+const CACHE = "arete-v4";
 const IMG_CACHE = "arete-img"; // separata: immagini di ARETE (statue/, esercizi/) messe dall'utente
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "style.css", "arete.css", "arete-swap.css", "core.js", "arete-data.js", "arete-db.js", "arete.js", "arete-workout.js", "arete-routines.js", "arete-diary.js", "arete-progress.js", "arete-library.js", "arete-swap.js", "arete-import.js", "main.js"];
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "style.css", "arete.css", "arete-swap.css", "core.js", "arete-data.js", "arete-db.js", "arete.js", "arete-workout.js", "arete-routines.js", "arete-diary.js", "arete-progress.js", "arete-library.js", "arete-swap.js", "arete-import.js", "arete-gloria.js", "main.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((file) => new Request(file, { cache: "reload" })))).then(() => self.skipWaiting()));
