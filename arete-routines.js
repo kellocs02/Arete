@@ -8,7 +8,7 @@
   function list() {
     const rts = DB.routines.list(), act = DB.workouts.active();
     let h = A.head("Routine", "Schede riutilizzabili");
-    h += `<button class="ar-btn big" data-act="rt-new">+ Nuova routine</button>`;
+    h += `<button class="ar-btn big" data-act="rt-new">+ Nuova routine</button><button class="ar-btn ghost big" data-act="imp-open">Importa scheda</button>`;
     h += rts.length ? rts.map((r) => `<article class="ar-card rt">
         <div class="rt-top"><div><b>${esc(r.name)}</b>${r.description ? `<small>${esc(r.description)}</small>` : ""}</div></div>
         ${(r.days || []).length ? `<p class="rt-days">${DAYS.filter(([d]) => r.days.includes(d)).map(([, n]) => n).join(" · ")}</p>` : ""}
